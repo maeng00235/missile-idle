@@ -1,0 +1,18 @@
+{
+ "appId": "com.missileidle.game",
+ "appName": "미사일 키우기",
+ "webDir": "www",
+ "backgroundColor": "#07090b",
+ "android": {
+  "allowMixedContent": false
+ },
+ "plugins": {
+  "SystemBars": {
+   "style": "DARK"
+  }
+ },
+ "ios": {
+  "contentInset": "never",
+  "scrollEnabled": false
+ }
+}
