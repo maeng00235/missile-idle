@@ -6,7 +6,7 @@ on:
 permissions: {contents: read}
 jobs:
   ios:
-    runs-on: macos-26
+    runs-on: ${{ inputs.testflight && 'macos-26' || 'macos-26-intel' }}
     timeout-minutes: 30
     defaults: {run: {working-directory: missile-app}}
     steps:
