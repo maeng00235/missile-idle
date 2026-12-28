@@ -19,7 +19,7 @@ def css(pkg,ws):
             f=re.search(r'files/([^)]+\.woff2)',b)[1];shutil.copy(f'{R}/node_modules/@fontsource/{pkg}/files/{f}',W+'/font/')
             out+=re.sub(r'src: [^;]+;',f'src:url(font/{f}) format("woff2");',b)
     return re.sub(r'\s+',' ',out)
-fonts=css('black-han-sans',[400])+css('ibm-plex-sans-kr',[400,600,700])
+fonts=css('ibm-plex-sans-kr',[400,600,700])
 def sub(a,b,rx=0):
     global s
     n=len(re.findall(a,s)) if rx else s.count(a);assert n==1,(n,a);s=re.sub(a,lambda m:b,s) if rx else s.replace(a,b)
@@ -37,8 +37,8 @@ if PWA:
     subprocess.run(['npx','esbuild','google_login.js','--bundle','--minify','--format=iife','--target=safari16','--legal-comments=none','--log-level=warning','--outfile='+W+'/login.js'],cwd=R,check=True)
     sub('</title>','</title><script src="login.js"></script>')
     for n in(180,192,512): shutil.copy(f'{R}/icons/icon-{n}.png',W)
-    json.dump({'name':'미사일 키우기','short_name':'미사일 키우기','lang':'ko','start_url':'./','scope':'./','display':'standalone','orientation':'portrait','background_color':'#07090b','theme_color':'#07090b','icons':[{'src':f'icon-{n}.png','sizes':f'{n}x{n}','type':'image/png'} for n in(192,512)]},open(W+'/manifest.webmanifest','w'),ensure_ascii=False)
-    sub('</head>','<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="미사일 키우기"><meta name="theme-color" content="#07090b"></head>')
+    json.dump({'name':'횃불 기사단','short_name':'횃불 기사단','lang':'ko','start_url':'./','scope':'./','display':'standalone','orientation':'portrait','background_color':'#0d0a09','theme_color':'#0d0a09','icons':[{'src':f'icon-{n}.png','sizes':f'{n}x{n}','type':'image/png'} for n in(192,512)]},open(W+'/manifest.webmanifest','w'),ensure_ascii=False)
+    sub('</head>','<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="횃불 기사단"><meta name="theme-color" content="#0d0a09"></head>')
     sub('</body></html>',open(R+'/pwa_install.html').read()+'</body></html>')
 if PWA:
     ver=hashlib.sha256(s.encode()+b''.join(open(f,'rb').read() for f in sorted(glob.glob(W+'/**/*',recursive=True)) if os.path.isfile(f))).hexdigest()[:12]

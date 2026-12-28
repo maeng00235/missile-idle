@@ -1,8 +1,8 @@
 {
  "appId": "com.missileidle.game",
- "appName": "미사일 키우기",
+ "appName": "횃불 기사단",
  "webDir": "www",
- "backgroundColor": "#07090b",
+ "backgroundColor": "#0d0a09",
  "android": {
   "allowMixedContent": false
  },
