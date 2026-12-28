@@ -40,9 +40,13 @@ if PWA:
     json.dump({'name':'미사일 키우기','short_name':'미사일 키우기','lang':'ko','start_url':'./','scope':'./','display':'standalone','orientation':'portrait','background_color':'#07090b','theme_color':'#07090b','icons':[{'src':f'icon-{n}.png','sizes':f'{n}x{n}','type':'image/png'} for n in(192,512)]},open(W+'/manifest.webmanifest','w'),ensure_ascii=False)
     sub('</head>','<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="미사일 키우기"><meta name="theme-color" content="#07090b"></head>')
     sub('</body></html>',open(R+'/pwa_install.html').read()+'</body></html>')
+if PWA:
+    ver=hashlib.sha256(s.encode()+b''.join(open(f,'rb').read() for f in sorted(glob.glob(W+'/**/*',recursive=True)) if os.path.isfile(f))).hexdigest()[:12]
+    sub('<script src="login.js"></script>',f'<script>window.VER="{ver}"</script><script src="login.js"></script>')
 open(W+'/index.html','w').write(s)
 if PWA:
+    json.dump({'v':ver},open(W+'/version.json','w'))
     fs=sorted(os.path.relpath(f,W) for f in glob.glob(W+'/**/*',recursive=True) if os.path.isfile(f))
     v=hashlib.sha256(b''.join(open(W+'/'+f,'rb').read() for f in fs)).hexdigest()[:12]
-    open(W+'/sw.js','w').write(open(R+'/pwa_sw.js').read().replace('__V__',v).replace('__F__',json.dumps(['./']+[f for f in fs if f!='index.html'])))
+    open(W+'/sw.js','w').write(open(R+'/pwa_sw.js').read().replace('__V__',v).replace('__F__',json.dumps(['./']+[f for f in fs if f not in('index.html','version.json')])))
 n=sum(os.path.getsize(f) for f in glob.glob(W+'/**/*',recursive=True) if os.path.isfile(f));print('www',len(os.listdir(W+'/font')),'fonts',n//1024,'KB')
