@@ -1,5 +1,5 @@
 # 게임(../missile)을 인터넷 없이 도는 앱용 www 폴더로 묶는다
-import re,os,shutil,glob,sys,json,hashlib
+import re,os,shutil,glob,sys,json,hashlib,subprocess
 PWA='--pwa' in sys.argv  # --pwa: 홈 화면에 설치하는 웹 버전을 site/ 에 만든다
 R=os.path.dirname(os.path.abspath(__file__));G=os.path.join(R,'..','missile');W=R+('/site' if PWA else '/www')
 shutil.rmtree(W,ignore_errors=True);os.makedirs(W+'/font');shutil.copytree(G+'/img',W+'/img')
@@ -34,6 +34,8 @@ sub('</script></body>','''</script><script>
 (()=>{const A=window.Capacitor&&Capacitor.Plugins&&Capacitor.Plugins.App;if(!A)return;A.addListener('backButton',()=>{const $=i=>document.getElementById(i);if(!$('modal').hidden){$('modal').hidden=true;return}if(!$('gacha').hidden){const o=$('gok')||$('gskip');o.click();return}A.minimizeApp()})})();
 </script></body>''')
 if PWA:
+    subprocess.run(['npx','esbuild','google_login.js','--bundle','--minify','--format=iife','--target=safari16','--legal-comments=none','--log-level=warning','--outfile='+W+'/login.js'],cwd=R,check=True)
+    sub('</title>','</title><script src="login.js"></script>')
     for n in(180,192,512): shutil.copy(f'{R}/icons/icon-{n}.png',W)
     json.dump({'name':'미사일 키우기','short_name':'미사일 키우기','lang':'ko','start_url':'./','scope':'./','display':'standalone','orientation':'portrait','background_color':'#07090b','theme_color':'#07090b','icons':[{'src':f'icon-{n}.png','sizes':f'{n}x{n}','type':'image/png'} for n in(192,512)]},open(W+'/manifest.webmanifest','w'),ensure_ascii=False)
     sub('</head>','<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="미사일 키우기"><meta name="theme-color" content="#07090b"></head>')
